@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Guide</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #222;
+}
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+nav {
+    background: #0b2948;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(120deg, #2878b5, #123c69);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+.search-box {
+    margin-top: 25px;
+}
+
+.search-box input {
+    padding: 13px;
+    width: 60%;
+    max-width: 450px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 13px 20px;
+    border: none;
+    background: #ffd166;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+section {
+    padding: 40px 8%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #123c69;
+}
+
+.facility-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #123c69;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background: #123c69;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #2878b5;
+}
+
+#map {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.map-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.map-place {
+    background: #dceeff;
+    padding: 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.map-place:hover {
+    background: #b5dcff;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+#result {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .search-box input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏫 Smart Campus Guide</h1>
+    <p>Your Digital Campus Navigation Assistant</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#campusmap">Campus Map</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Smart Campus</h2>
+    <p>Find buildings, classrooms and facilities easily!</p>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search Library, Canteen, Lab...">
+        <button onclick="searchPlace()">Search</button>
+    </div>
+
+    <p id="result"></p>
+</div>
+
+<section id="facilities">
+    <h2>Campus Facilities</h2>
+
+    <div class="facility-container">
+
+        <div class="card" data-name="library">
+            <div class="emoji">📚</div>
+            <h3>Library</h3>
+            <p>Books, journals and digital learning resources.</p>
+            <button onclick="showDetails('Library','Block A - Ground Floor')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card" data-name="canteen">
+            <div class="emoji">🍔</div>
+            <h3>Canteen</h3>
+            <p>Food and refreshments for students.</p>
+            <button onclick="showDetails('Canteen','Near Main Block')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card" data-name="laboratory lab">
+            <div class="emoji">🔬</div>
+            <h3>Laboratory</h3>
+            <p>Practical learning and research facilities.</p>
+            <button onclick="showDetails('Laboratory','Block B - First Floor')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card" data-name="classroom">
+            <div class="emoji">🏫</div>
+            <h3>Classrooms</h3>
+            <p>Modern classrooms for teaching and learning.</p>
+            <button onclick="showDetails('Classrooms','Academic Block')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card" data-name="office administration">
+            <div class="emoji">🏢</div>
+            <h3>Admin Office</h3>
+            <p>Student services and administrative support.</p>
+            <button onclick="showDetails('Admin Office','Main Building')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card" data-name="parking">
+            <div class="emoji">🚗</div>
+            <h3>Parking</h3>
+            <p>Vehicle parking facilities for students and staff.</p>
+            <button onclick="showDetails('Parking','Near Main Gate')">
+                View Details
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="campusmap">
+    <h2>🗺️ Campus Map</h2>
+
+    <div id="map">
+        <p>Select a campus location to view its details.</p>
+        <br>
+
+        <div class="map-layout">
+            <div class="map-place"
+            onclick="showDetails('Library','Block A - Ground Floor')">
+                📚 Library
+            </div>
+
+            <div class="map-place"
+            onclick="showDetails('Laboratory','Block B - First Floor')">
+                🔬 Laboratory
+            </div>
+
+            <div class="map-place"
+            onclick="showDetails('Canteen','Near Main Block')">
+                🍔 Canteen
+            </div>
+
+            <div class="map-place"
+            onclick="showDetails('Classrooms','Academic Block')">
+                🏫 Classrooms
+            </div>
+
+            <div class="map-place"
+            onclick="showDetails('Admin Office','Main Building')">
+                🏢 Admin Office
+            </div>
+
+            <div class="map-place"
+            onclick="showDetails('Parking','Near Main Gate')">
+                🚗 Parking
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="card">
+        <p>Smart Campus Information Center</p>
+        <p>Email: campus@example.com</p>
+        <p>Phone: +91 9876543210</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Smart Campus Guide | All Rights Reserved</p>
+</footer>
+
+<script>
+
+function showDetails(place, location) {
+    alert(
+        "Facility: " + place +
+        "\nLocation: " + location
+    );
+}
+
+function searchPlace() {
+
+    let input = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".card[data-name]");
+    let result = document.getElementById("result");
+
+    if (input === "") {
+        result.innerHTML = "Please enter a facility name.";
+        return;
+    }
+
+    let found = false;
+
+    cards.forEach(card => {
+        let name = card.getAttribute("data-name");
+
+        if (name.includes(input)) {
+            card.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            card.style.border = "3px solid #2878b5";
+
+            setTimeout(() => {
+                card.style.border = "none";
+            }, 2500);
+
+            result.innerHTML = "Facility found: " +
+                card.querySelector("h3").innerText;
+
+            found = true;
+        }
+    });
+
+    if (!found) {
+        result.innerHTML = "Sorry! Facility not found.";
+    }
+}
+
+document.getElementById("search")
+.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        searchPlace();
+    }
+});
+
+</script>
+
+</body>
+</html>
